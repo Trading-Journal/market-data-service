@@ -1,0 +1,31 @@
+openapi: "3.0.3"
+info:
+  title: "Market Data Service"
+  version: "1.0.0"
+servers:
+  - url: "http://localhost:8092"
+paths:
+  "/quotes/{symbol}":
+    get:
+      summary: "/quotes/{symbol}         Latest quote for symbol"
+      responses:
+        "200":
+          description: OK
+  "/quotes/{symbol}/history":
+    get:
+      summary: "/quotes/{symbol}/history Historical OHLCV data"
+      responses:
+        "200":
+          description: OK
+  "/symbols":
+    get:
+      summary: "/symbols                 List available symbols"
+      responses:
+        "200":
+          description: OK
+  "/subscriptions":
+    post:
+      summary: "          Subscribe to real-time feed"
+      responses:
+        "200":
+          description: OK
